@@ -21,7 +21,7 @@ export function Section({ id, index, label, title, accent, lead, tinted, childre
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("relative py-16 sm:py-24", tinted && "border-y border-border/60 bg-surface/80")}
+      className={cn("relative py-16 sm:py-24", tinted && "border-y border-border/60 bg-surface/30")}
     >
       <SectionDecor variant={Number(index) % 2 === 0 ? "lily" : "paws"} />
       <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">

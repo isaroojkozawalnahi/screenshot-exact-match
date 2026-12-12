@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 // Purely decorative line art (lilies and cat paw prints). Every wrapper is
-// aria-hidden and pointer-events-none and sits behind the content, at 5-8% opacity.
+// aria-hidden and pointer-events-none and sits behind the content, in the obsidian `ornament` colour at 25-30% opacity.
 
 type ArtProps = { className?: string };
 
@@ -16,7 +16,7 @@ export function Lily({ className }: ArtProps) {
       strokeWidth="1.4"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn("text-brand", className)}
+      className={cn("text-ornament", className)}
     >
       {[-78, -42, 0, 42, 78].map((angle) => (
         <path key={angle} d={petal} transform={`rotate(${angle} 100 132)`} />
@@ -38,7 +38,7 @@ export function Lily({ className }: ArtProps) {
 
 export function Paw({ className }: ArtProps) {
   return (
-    <svg viewBox="0 0 40 40" fill="currentColor" className={cn("text-brand", className)}>
+    <svg viewBox="0 0 40 40" fill="currentColor" className={cn("text-ornament", className)}>
       <path d="M20 19 C26 19 31 25 31 30 C31 34 27 35 24 34 C22 33 18 33 16 34 C13 35 9 34 9 30 C9 25 14 19 20 19 Z" />
       <ellipse cx="8.5" cy="17" rx="3.2" ry="4.4" transform="rotate(-24 8.5 17)" />
       <ellipse cx="15.5" cy="10" rx="3.3" ry="4.8" transform="rotate(-8 15.5 10)" />
@@ -65,23 +65,25 @@ const layer = "pointer-events-none absolute inset-0 overflow-hidden select-none"
 export function HeroDecor() {
   return (
     <div aria-hidden="true" className={layer}>
-      <Lily className="absolute -bottom-16 -left-10 h-80 rotate-[18deg] opacity-[0.08] sm:h-[26rem]" />
-      <Lily className="absolute -top-10 -right-8 h-64 rotate-[205deg] opacity-[0.07] sm:h-80" />
-      <Lily className="absolute right-[38%] -bottom-24 hidden h-64 -rotate-12 opacity-[0.05] lg:block" />
-      <PawTrail className="absolute right-6 bottom-6 opacity-[0.07] sm:right-12" />
-      <PawTrail className="absolute top-6 left-1/3 hidden opacity-[0.05] md:flex" />
+      {/* upper corners */}
+      <Lily className="absolute -top-12 -left-10 h-64 rotate-[150deg] opacity-25 sm:h-80" />
+      <Lily className="absolute -top-10 -right-8 h-64 rotate-[205deg] opacity-30 sm:h-80" />
+      {/* right edge */}
+      <Lily className="absolute -right-12 -bottom-20 h-72 -rotate-[24deg] opacity-25 sm:h-[26rem]" />
+      <PawTrail className="absolute top-6 left-1/3 hidden opacity-25 md:flex" />
+      <PawTrail className="absolute right-24 bottom-6 opacity-30 sm:right-44" />
     </div>
   );
 }
 
-// Corner accent for a section; alternates so neighbouring sections differ.
+// Corner accent where one section hands over to the next; alternates between sections.
 export function SectionDecor({ variant }: { variant: "lily" | "paws" }) {
   return (
     <div aria-hidden="true" className={layer}>
       {variant === "lily" ? (
-        <Lily className="absolute -top-8 -right-6 h-56 rotate-[200deg] opacity-[0.07] sm:h-72" />
+        <Lily className="absolute -top-8 -right-6 h-56 rotate-[200deg] opacity-25 sm:h-72" />
       ) : (
-        <PawTrail className="absolute top-8 right-6 opacity-[0.07] sm:right-12" />
+        <PawTrail className="absolute top-8 right-6 opacity-30 sm:right-12" />
       )}
     </div>
   );
