@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio text and links live in `src/content/profile.ts`; section components in `src/components/portfolio/` only render it. Why: content changes stay in one file and facts are never duplicated.
+- The site is a single page (`src/routes/index.tsx`) with hash-anchor sections; section ids come from `navItems`. Why: the header nav and scroll highlighting depend on matching ids.
+- Navy surfaces use the `hero*` tokens and the warm accent is the `brand` token, both in `src/styles.css`; `brand` is used only on navy or as a thin marker. Why: it lacks contrast as text on light backgrounds.
