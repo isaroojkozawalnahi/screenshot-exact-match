@@ -57,7 +57,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hero-border bg-hero/95 text-hero-foreground backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-hero-border bg-hero/85 text-hero-foreground backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-md focus:bg-brand focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-foreground"
@@ -72,7 +72,7 @@ export function SiteHeader() {
         >
           <span
             aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand font-display text-sm font-bold text-brand-foreground"
+            className="grid size-9 shrink-0 place-items-center rounded-md bg-primary font-display text-sm font-bold text-primary-foreground"
           >
             {profile.initials}
           </span>

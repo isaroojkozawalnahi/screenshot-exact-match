@@ -33,4 +33,5 @@ use the editor.
 
 - All portfolio text and links live in `src/content/profile.ts`; section components in `src/components/portfolio/` only render it. Why: content changes stay in one file and facts are never duplicated.
 - The site is a single page (`src/routes/index.tsx`) with hash-anchor sections; section ids come from `navItems`. Why: the header nav and scroll highlighting depend on matching ids.
-- Navy surfaces use the `hero*` tokens and the warm accent is the `brand` token, both in `src/styles.css`; `brand` is used only on navy or as a thin marker. Why: it lacks contrast as text on light backgrounds.
+- The site is dark-only: palette, fonts, glows and card shadows are tokens in `src/styles.css` (`:root`), written in oklch with the source hex in a comment. `primary` is the button/accent fill, `brand` is the light highlight for hovers, markers and italic accent words; never use `primary` as text or icon colour. Why: it lacks contrast on the dark surfaces.
+- Italic highlight words in headings use the `Accent` component (`Section.tsx`), and cards share the `card` class string in `Sections.tsx`. Why: one place to change the editorial look.

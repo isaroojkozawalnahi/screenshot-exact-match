@@ -12,11 +12,16 @@ import {
 
 import { achievements, profile, projects, technicalSkills } from "@/content/profile";
 
+import { cn } from "@/lib/utils";
+
 import { Chip, Section } from "./Section";
+
+const card =
+  "rounded-lg border border-border bg-card shadow-card transition-all duration-300 hover:border-primary hover:shadow-card-hover";
 
 export function About() {
   return (
-    <Section id="about" index="01" label="About" title="About me">
+    <Section id="about" index="01" label="About" title="About" accent="me">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="space-y-5 text-base leading-relaxed text-foreground sm:text-lg">
           {profile.about.map((paragraph) => (
@@ -25,7 +30,7 @@ export function About() {
         </div>
         <div className="space-y-8">
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+            <h3 className="font-sans text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Interests
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -36,7 +41,7 @@ export function About() {
           </div>
           <div className="grid gap-8 sm:grid-cols-2">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              <h3 className="flex items-center gap-2 font-sans text-xs font-semibold tracking-widest text-muted-foreground uppercase">
                 <Users className="size-4" aria-hidden="true" /> Soft skills
               </h3>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -46,7 +51,7 @@ export function About() {
               </ul>
             </div>
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              <h3 className="flex items-center gap-2 font-sans text-xs font-semibold tracking-widest text-muted-foreground uppercase">
                 <Languages className="size-4" aria-hidden="true" /> Languages
               </h3>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -65,8 +70,8 @@ export function About() {
 export function Education() {
   return (
     <Section id="education" index="02" label="Education" title="Education" tinted>
-      <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
+      <article className={cn("grid grid-cols-[auto_minmax(0,1fr)] gap-5", card, "p-6 sm:p-8")}>
+        <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
           <GraduationCap className="size-6" aria-hidden="true" />
         </span>
         <div className="min-w-0">
@@ -97,18 +102,16 @@ export function Skills() {
       id="skills"
       index="03"
       label="Skills"
-      title="Technical skills I'm currently learning"
+      title="Technical skills I'm currently"
+      accent="learning"
       lead="I'm at the start of my studies, so these are skills in progress rather than finished expertise."
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {technicalSkills.map((skill) => {
           const Icon = skillIcons[skill.name] ?? Code2;
           return (
-            <li
-              key={skill.name}
-              className="rounded-2xl border border-border bg-card p-6 shadow-card"
-            >
-              <Icon className="size-6 text-primary" aria-hidden="true" />
+            <li key={skill.name} className={cn(card, "p-6")}>
+              <Icon className="size-6 text-brand" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-semibold text-foreground">{skill.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{skill.note}</p>
               <p className="mt-4 font-mono text-xs tracking-wider text-muted-foreground uppercase">
@@ -128,10 +131,16 @@ export function Projects() {
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <li key={project.title}>
-            <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover sm:p-8">
+            <article
+              className={cn(
+                "group relative flex h-full flex-col overflow-hidden",
+                card,
+                "p-6 sm:p-8",
+              )}
+            >
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1 bg-primary transition-colors group-hover:bg-brand"
+                className="absolute inset-x-0 top-0 h-px bg-primary transition-colors duration-300 group-hover:bg-brand"
               />
               <div className="flex items-center justify-between gap-4">
                 <p className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
@@ -171,7 +180,8 @@ export function Achievements() {
       id="achievements"
       index="05"
       label="Achievements"
-      title="Certifications & achievements"
+      title="Certifications &"
+      accent="achievements"
     >
       <ul className="grid gap-6 md:grid-cols-2">
         {achievements.map((item) => {
@@ -179,9 +189,9 @@ export function Achievements() {
           return (
             <li
               key={item.title}
-              className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8"
+              className={cn("grid grid-cols-[auto_minmax(0,1fr)] gap-5", card, "p-6 sm:p-8")}
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+              <span className="grid size-12 shrink-0 place-items-center rounded-md border border-border bg-secondary text-brand">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -194,7 +204,11 @@ export function Achievements() {
                 <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                   {item.detail}
                 </p>
-                <p className="mt-4 text-sm font-medium text-foreground">{item.meta}</p>
+                {item.meta ? (
+                  <p className="mt-4 font-mono text-xs tracking-wider text-brand uppercase">
+                    {item.meta}
+                  </p>
+                ) : null}
               </div>
             </li>
           );

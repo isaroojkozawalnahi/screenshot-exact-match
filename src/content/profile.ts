@@ -17,9 +17,6 @@ export const profile = {
     "Coding in Python & C++",
     "Investigating real-time cyber attacks",
     "Network analysis with Wireshark",
-    "Crochet",
-    "Travelling",
-    "Debating social issues",
   ],
   softSkills: ["Communication", "Management", "Teamwork"],
   languages: ["English", "Urdu"],
@@ -59,8 +56,8 @@ export const achievements = [
   {
     kind: "Achievement",
     title: "Capture the Flag (CTF) Competitions",
-    detail: "Participated in CTF challenges and solved and won on the 5th attempt.",
-    meta: "Persistence pays off",
+    detail: "Participated in Capture the Flag (CTF) competitions.",
+    meta: null,
   },
 ] as const;
 

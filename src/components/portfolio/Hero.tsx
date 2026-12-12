@@ -2,14 +2,16 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 import { profile, technicalSkills } from "@/content/profile";
 
+import { Accent } from "./Section";
 import { SectionLink } from "./SectionLink";
 
 export function Hero() {
+  const [firstName = profile.name, lastName = ""] = profile.name.split(" ");
   return (
     <section
       id="home"
       aria-labelledby="home-title"
-      className="relative overflow-hidden bg-hero text-hero-foreground"
+      className="relative overflow-hidden text-hero-foreground"
     >
       {/* Faint grid, a nod to packet captures */}
       <div
@@ -25,9 +27,9 @@ export function Hero() {
           </p>
           <h1
             id="home-title"
-            className="mt-5 text-5xl leading-[1.05] font-bold sm:text-6xl lg:text-7xl"
+            className="mt-5 text-5xl leading-[1.05] font-medium sm:text-7xl lg:text-8xl"
           >
-            {profile.name}
+            {firstName} <Accent>{lastName}</Accent>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-hero-muted">{profile.intro}</p>
           <p className="mt-5 flex items-center gap-2 text-sm text-hero-muted">
@@ -37,14 +39,14 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <SectionLink
               section="projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-300 hover:bg-brand hover:text-brand-foreground"
             >
               View my projects
               <ArrowRight className="size-4" aria-hidden="true" />
             </SectionLink>
             <SectionLink
               section="contact"
-              className="inline-flex items-center rounded-lg border border-hero-border px-5 py-3 text-sm font-semibold text-hero-foreground transition-colors hover:bg-hero-foreground/10"
+              className="inline-flex items-center rounded-lg border border-hero-border px-5 py-3 text-sm font-semibold text-hero-foreground transition-colors duration-300 hover:border-brand hover:text-brand"
             >
               Get in touch
             </SectionLink>
@@ -54,7 +56,7 @@ export function Hero() {
         {/* Decorative terminal card; repeats facts shown elsewhere on the page */}
         <div
           aria-hidden="true"
-          className="min-w-0 rounded-2xl border border-hero-border bg-hero-foreground/5 shadow-2xl backdrop-blur-sm"
+          className="min-w-0 rounded-lg border border-border bg-card/80 shadow-card-hover backdrop-blur-sm"
         >
           <div className="flex items-center gap-2 border-b border-hero-border px-4 py-3">
             <span className="size-2.5 rounded-full bg-hero-foreground/25" />
