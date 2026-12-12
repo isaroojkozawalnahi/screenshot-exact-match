@@ -2,6 +2,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 import { profile, technicalSkills } from "@/content/profile";
 
+import { HeroDecor } from "./Decor";
 import { Accent } from "./Section";
 import { SectionLink } from "./SectionLink";
 
@@ -18,6 +19,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(var(--hero-border)_1px,transparent_1px),linear-gradient(90deg,var(--hero-border)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]"
       />
+      <HeroDecor />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
         <div className="min-w-0">
           <p className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-widest text-brand uppercase">

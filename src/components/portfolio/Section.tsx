@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { SectionDecor } from "./Decor";
+
 type SectionProps = {
   id: string;
   index: string;
@@ -19,9 +21,10 @@ export function Section({ id, index, label, title, accent, lead, tinted, childre
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("py-16 sm:py-24", tinted && "border-y border-border/60 bg-surface/80")}
+      className={cn("relative py-16 sm:py-24", tinted && "border-y border-border/60 bg-surface/80")}
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <SectionDecor variant={Number(index) % 2 === 0 ? "lily" : "paws"} />
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="flex items-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-brand" />
           <span>

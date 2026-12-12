@@ -2,6 +2,7 @@ import { ArrowUpRight, Github, Linkedin, Mail, type LucideIcon } from "lucide-re
 
 import { contact, profile } from "@/content/profile";
 
+import { SectionDecor } from "./Decor";
 import { Accent } from "./Section";
 import { SectionLink } from "./SectionLink";
 
@@ -50,9 +51,10 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="border-t border-border/60 py-16 text-hero-foreground sm:py-24"
+      className="relative border-t border-border/60 py-16 text-hero-foreground sm:py-24"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <SectionDecor variant="lily" />
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="flex items-center gap-3 font-mono text-xs tracking-widest text-hero-muted uppercase">
           <span aria-hidden="true" className="h-px w-10 bg-brand" />
           <span>06 / Contact</span>
